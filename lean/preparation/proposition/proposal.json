@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be the undirected graph on $\\mathbb{Z}^3$ defined as follows. Vertices in the same layer $k$ are joined when the difference of their first two coordinates is one of $\\pm(1,0)$, $\\pm(0,1)$ or $\\pm(1,-1)$.",
+      "id": "horizontal-graph",
+      "lean_fragment": "private def teaAdj (u v : ℤ × ℤ × ℤ) : Prop :=\n  (u.2.2 = v.2.2 ∧\n    ((v.1 = u.1 + 1 ∧ v.2.1 = u.2.1) ∨\n     (u.1 = v.1 + 1 ∧ u.2.1 = v.2.1) ∨\n     (v.1 = u.1 ∧ v.2.1 = u.2.1 + 1) ∨\n     (u.1 = v.1 ∧ u.2.1 = v.2.1 + 1) ∨\n     (v.1 = u.1 + 1 ∧ u.2.1 = v.2.1 + 1) ∨\n     (u.1 = v.1 + 1 ∧ v.2.1 = u.2.1 + 1))) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "From layer $k$ to layer $k+1$, the allowed shifts in the first two coordinates are $\\{(0,0),(1,0),(0,1)\\}$ if $k\\equiv 0\\pmod 4$, $\\{(0,0),(-1,0),(0,-1)\\}$ if $k\\equiv 2\\pmod 4$, and $\\{(0,0)\\}$ if $k$ is odd. These rules specify all edges.",
+      "id": "vertical-slabs",
+      "lean_fragment": "  (v.2.2 = u.2.2 + 1 ∧\n    ((v.1 = u.1 ∧ v.2.1 = u.2.1) ∨\n     (u.2.2 % 4 = 0 ∧\n       ((v.1 = u.1 + 1 ∧ v.2.1 = u.2.1) ∨\n        (v.1 = u.1 ∧ v.2.1 = u.2.1 + 1))) ∨\n     (u.2.2 % 4 = 2 ∧\n       ((v.1 = u.1 - 1 ∧ v.2.1 = u.2.1) ∨\n        (v.1 = u.1 ∧ v.2.1 = u.2.1 - 1))))) ∨\n  (u.2.2 = v.2.2 + 1 ∧\n    ((u.1 = v.1 ∧ u.2.1 = v.2.1) ∨\n     (v.2.2 % 4 = 0 ∧\n       ((u.1 = v.1 + 1 ∧ u.2.1 = v.2.1) ∨\n        (u.1 = v.1 ∧ u.2.1 = v.2.1 + 1))) ∨\n     (v.2.2 % 4 = 2 ∧\n       ((u.1 = v.1 - 1 ∧ u.2.1 = v.2.1) ∨\n        (u.1 = v.1 ∧ u.2.1 = v.2.1 - 1)))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ count the vertices at graph distance exactly $n$ from $(0,0,0)$.",
+      "id": "distance-sphere",
+      "lean_fragment": "private noncomputable def shell (n : ℕ) : ℕ :=\n  Set.ncard {v | teaGraph.dist (0, 0, 0) v = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n$, $$8a(n)=63n^2+c_{n\\bmod 4},\\qquad (c_0,c_1,c_2,c_3)=(16,17,12,17).$$",
+      "id": "positive-radius-formula",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ n : ℕ, 0 < n →\n  (n % 4 = 0 → 8 * shell n = 63 * n ^ 2 + 16) ∧\n  (n % 4 = 1 → 8 * shell n = 63 * n ^ 2 + 17) ∧\n  (n % 4 = 2 → 8 * shell n = 63 * n ^ 2 + 12) ∧\n  (n % 4 = 3 → 8 * shell n = 63 * n ^ 2 + 17)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The claim concerns the specified slab graph. Its identification with the edge graph of the geometric tea tiling named in OEIS A299285 lies outside the scope of this graph-counting claim.",
+      "id": "scope-of-model",
+      "lean_fragment": "private def teaGraph : SimpleGraph (ℤ × ℤ × ℤ) where\n  Adj := teaAdj\n  symm := teaAdj_symm\n  loopless := teaAdj_irrefl\n\nprivate noncomputable def shell (n : ℕ) : ℕ :=\n  Set.ncard {v | teaGraph.dist (0, 0, 0) v = n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0cd55401b68a908bb7880ac955551624a5324caf",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target asks for an exact count at every positive radius in the explicit slab graph, with the quadratic coefficient and all four residue corrections specified.",
+      "credit": "Colin Barker proposed the generating function and recurrence in 2018. N. J. A. Sloane noted in 2024 that he suspected they were conjectures. Stefano Spezia gave the conditional closed form for positive indices in 2024. TrureTuring supplied the fixed model and Lean proof.",
+      "motivation": "A coordination sequence records the sizes of successive distance spheres in a net. A299285 gives conjectural formulas for the growth associated with the tea tiling.",
+      "statement": "Let $G$ be the undirected graph on $\\mathbb{Z}^3$ defined as follows. Vertices in the same layer $k$ are joined when the difference of their first two coordinates is one of $\\pm(1,0)$, $\\pm(0,1)$ or $\\pm(1,-1)$. From layer $k$ to layer $k+1$, the allowed shifts in the first two coordinates are $\\{(0,0),(1,0),(0,1)\\}$ if $k\\equiv 0\\pmod 4$, $\\{(0,0),(-1,0),(0,-1)\\}$ if $k\\equiv 2\\pmod 4$, and $\\{(0,0)\\}$ if $k$ is odd. These rules specify all edges.\n\nLet $a(n)$ count the vertices at graph distance exactly $n$ from $(0,0,0)$. Prove that for every positive integer $n$, $$8a(n)=63n^2+c_{n\\bmod 4},\\qquad (c_0,c_1,c_2,c_3)=(16,17,12,17).$$",
+      "title": "Barker’s OEIS A299285 conjecture in the tea slab model"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画显式层状图中指定根点的每个正半径球面大小，明确给出二次项系数和四个余数修正项。",
+      "credit": "Colin Barker 于 2018 年提出生成函数和递推式。N. J. A. Sloane 于 2024 年注明他推测这些公式仍是猜想。Stefano Spezia 于 2024 年给出正指标的条件闭式。TrureTuring 给出固定模型及其 Lean 证明。",
+      "motivation": "配位序列记录网络中各距离球面的顶点数。OEIS A299285 给出了与 tea 铺砌相关的增长公式猜想。",
+      "statement": "设 $G$ 是顶点集为 $\\mathbb{Z}^3$ 的无向图。在同一层 $k$，若两个顶点的前两坐标之差是 $\\pm(1,0)$、$\\pm(0,1)$ 或 $\\pm(1,-1)$，则两点相邻。从第 $k$ 层到第 $k+1$ 层，若 $k\\equiv 0\\pmod 4$，前两坐标的允许位移为 $\\{(0,0),(1,0),(0,1)\\}$。若 $k\\equiv 2\\pmod 4$，则为 $\\{(0,0),(-1,0),(0,-1)\\}$。若 $k$ 为奇数，则为 $\\{(0,0)\\}$。以上规则给出全部边。\n\n令 $a(n)$ 表示到 $(0,0,0)$ 的图距离恰为 $n$ 的顶点数。证明对每个正整数 $n$，$$8a(n)=63n^2+c_{n\\bmod 4},\\qquad (c_0,c_1,c_2,c_3)=(16,17,12,17).$$",
+      "title": "Barker 的 OEIS A299285 猜想（tea 层状图模型）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095953-2E56-barker-a299285-tea-slab-coordination-sequence",
+  "review_scope": {
+    "boundary_cases": "Odd and negative layers have the stated Euclidean remainders. The origin is the only distance-zero vertex and the closed form begins at radius one.",
+    "correspondence": {
+      "conclusion": "The proposition gives eight times the shell cardinality as 63 times the radius squared plus 16, 17, 12 or 17 for remainders 0, 1, 2 or 3.",
+      "correspondence": "With A056594 equal to 1,0,−1,0 periodically, eight times Spezia’s expression yields exactly the quadratic term and the four constants in the frozen proposition.",
+      "definitions": "The TrureTuring archive and frozen manuscript specify integer triples, six in-layer moves and adjacent-layer shifts by lower residue. The origin and exact-distance sphere specify the counted set.",
+      "hypotheses": "The radius is positive. The explicit graph and designated origin are fixed throughout, and the modulus-four branches use the remainder of that radius.",
+      "reviewer": "site-review-EYeKIkZe7KQrlvo9JKxcUyzVb7BNR8aut7DBIuy3dhA",
+      "scope": "The target concerns the fixed rooted slab graph. OEIS names a geometric tiling, and transfer to its rooted edge graph requires a separate identification.",
+      "source_statement": "OEIS A299285 FORMULA lines 247–255 record Barker’s proposed generating function and recurrence, Sloane’s conjecture note, and Spezia’s conditional positive-radius closed form."
+    },
+    "dependencies": "The numerical conversion uses the four-periodic sequence A056594 in the source. The frozen target uses Mathlib’s SimpleGraph.dist and Set.ncard. The candidate proof cites the separately pinned TrureTuring theorem.",
+    "domains": "Vertices are integer triples with all integer layer indices. Distances and cardinalities are natural numbers, and the formula quantifies over every positive radius.",
+    "nonvacuity": "Every vertex is reachable by axis and vertical moves. In particular (n,0,0) has graph distance n from the origin, so the sphere exists for every radius.",
+    "preparer": "site-publication-0cd55401b68a908bb7880ac955551624a5324caf",
+    "reviewer": "site-review-EYeKIkZe7KQrlvo9JKxcUyzVb7BNR8aut7DBIuy3dhA",
+    "source_sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7",
+    "target_digest": "e82ba6a7d568935b37fa19a6fa85ac9c93df31f9b8aa18a3365eff19a3f0f1b7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Colin Barker",
+      "Stefano Spezia"
+    ],
+    "locator": "OEIS A299285, FORMULA, Barker’s generating function and recurrence, followed by Sloane’s conjecture note and Spezia’s conditional positive-radius formula. In the archived HTML, lines 244–255.",
+    "path": "README.md",
+    "prior_credit": "Colin Barker proposed the generating function and recurrence. Stefano Spezia recorded the conditional closed form for positive indices. N. J. A. Sloane recorded the conjectural status of Barker’s formulas. The TrureTuring team formalized the full positive-radius formula for the stated slab model in TeaCoordinationSequence.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "0cd55401b68a908bb7880ac955551624a5324caf",
+    "sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7"
+  },
+  "source_digest": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7",
+  "sources": {
+    "README.md": {
+      "sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def teaAdj (u v : ℤ × ℤ × ℤ) : Prop :=\n  (u.2.2 = v.2.2 ∧\n    ((v.1 = u.1 + 1 ∧ v.2.1 = u.2.1) ∨\n     (u.1 = v.1 + 1 ∧ u.2.1 = v.2.1) ∨\n     (v.1 = u.1 ∧ v.2.1 = u.2.1 + 1) ∨\n     (u.1 = v.1 ∧ u.2.1 = v.2.1 + 1) ∨\n     (v.1 = u.1 + 1 ∧ u.2.1 = v.2.1 + 1) ∨\n     (u.1 = v.1 + 1 ∧ v.2.1 = u.2.1 + 1))) ∨\n  (v.2.2 = u.2.2 + 1 ∧\n    ((v.1 = u.1 ∧ v.2.1 = u.2.1) ∨\n     (u.2.2 % 4 = 0 ∧\n       ((v.1 = u.1 + 1 ∧ v.2.1 = u.2.1) ∨\n        (v.1 = u.1 ∧ v.2.1 = u.2.1 + 1))) ∨\n     (u.2.2 % 4 = 2 ∧\n       ((v.1 = u.1 - 1 ∧ v.2.1 = u.2.1) ∨\n        (v.1 = u.1 ∧ v.2.1 = u.2.1 - 1))))) ∨\n  (u.2.2 = v.2.2 + 1 ∧\n    ((u.1 = v.1 ∧ u.2.1 = v.2.1) ∨\n     (v.2.2 % 4 = 0 ∧\n       ((u.1 = v.1 + 1 ∧ u.2.1 = v.2.1) ∨\n        (u.1 = v.1 ∧ u.2.1 = v.2.1 + 1))) ∨\n     (v.2.2 % 4 = 2 ∧\n       ((u.1 = v.1 - 1 ∧ u.2.1 = v.2.1) ∨\n        (u.1 = v.1 ∧ u.2.1 = v.2.1 - 1)))))\n\nprivate theorem teaAdj_symm : Std.Symm teaAdj := ⟨by\n    intro u v h\n    rcases h with ⟨hk, h⟩ | h | h\n    · left\n      refine ⟨hk.symm, ?_⟩\n      rcases h with h | h | h | h | h | h\n      · exact Or.inr (Or.inl h)\n      · exact Or.inl h\n      · exact Or.inr (Or.inr (Or.inr (Or.inl h)))\n      · exact Or.inr (Or.inr (Or.inl h))\n      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inr h))))\n      · exact Or.inr (Or.inr (Or.inr (Or.inr (Or.inl h))))\n    · exact Or.inr (Or.inr h)\n    · exact Or.inr (Or.inl h)⟩\n\nprivate theorem teaAdj_irrefl : Std.Irrefl teaAdj := ⟨by\n    intro u h\n    rcases h with ⟨_, h⟩ | h | h\n    · rcases h with h | h | h | h | h | h <;> omega\n    · omega\n    · omega⟩\n\nprivate def teaGraph : SimpleGraph (ℤ × ℤ × ℤ) where\n  Adj := teaAdj\n  symm := teaAdj_symm\n  loopless := teaAdj_irrefl\n\nprivate noncomputable def shell (n : ℕ) : ℕ :=\n  Set.ncard {v | teaGraph.dist (0, 0, 0) v = n}\n\ndef wishpool_target_prop : Prop := ∀ n : ℕ, 0 < n →\n  (n % 4 = 0 → 8 * shell n = 63 * n ^ 2 + 16) ∧\n  (n % 4 = 1 → 8 * shell n = 63 * n ^ 2 + 17) ∧\n  (n % 4 = 2 → 8 * shell n = 63 * n ^ 2 + 12) ∧\n  (n % 4 = 3 → 8 * shell n = 63 * n ^ 2 + 17)\n",
+    "state": "preparing",
+    "target_digest": "e82ba6a7d568935b37fa19a6fa85ac9c93df31f9b8aa18a3365eff19a3f0f1b7"
+  },
+  "target_id": "proposition"
+}

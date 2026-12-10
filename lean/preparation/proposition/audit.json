@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Equal vertices are excluded by the nonzero steps, and negative layer heights are included by the integer vertex type.",
+      "clause": "horizontal-graph",
+      "conclusion": "The six disjuncts encode the displacements (1,0), (−1,0), (0,1), (0,−1), (1,−1) and (−1,1) exactly.",
+      "definitions": "The vertex type is the product of three copies of the integers. The final coordinate is the height and the first two are horizontal.",
+      "dependencies": "The equal-height branch feeds teaAdj. The symmetry and loopless witnesses then package the relation as the SimpleGraph used in shell.",
+      "hypotheses": "The equality of third coordinates is required for this branch. Each of the three horizontal directions occurs with both orientations.",
+      "nonvacuity": "For example, the origin and (1,0,0) satisfy this branch. The same construction supplies an edge in every layer.",
+      "quantifiers": "The adjacency rule applies to every pair of integer triples at the same layer, with no sign or parity restriction on that layer.",
+      "scope_and_credit": "The six shifts are the explicit model recorded in the TrureTuring archive for issue #26493. The OEIS FORMULA section supplies numerical formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Integer remainder modulo positive four covers negative heights. For instance, a rise from −2 to −1 uses the remainder-two rule.",
+      "clause": "vertical-slabs",
+      "conclusion": "The two adjacent-layer branches implement exactly these offsets and their reversals. Together with the horizontal branch they exhaust teaAdj.",
+      "definitions": "An upward displacement goes from k to k+1. The first two coordinates change by one of the permitted offsets for the lower layer.",
+      "dependencies": "Lean’s integer remainder by four distinguishes the two even classes. The unconditional zero-shift clause also covers both odd classes.",
+      "hypotheses": "Remainder zero permits the null offset and two positive offsets. Remainder two permits the null offset and two negative offsets. Odd layers permit the null offset.",
+      "nonvacuity": "The null horizontal offset is available across every interface, and each extra offset occurs at a permitted lower residue.",
+      "quantifiers": "The upward rule applies at every integer lower layer k. The downward branch tests the same lower coordinate after exchanging endpoints.",
+      "scope_and_credit": "The residue-dependent interlayer shifts come from the archived slab model. Their geometric realization is a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The radius-zero sphere consists of the origin. A walk of length n stays in the finite coordinate cube with each coordinate between −n and n.",
+      "clause": "distance-sphere",
+      "conclusion": "Set.ncard returns the number of vertices in the exact-distance set, with each vertex counted once regardless of its shortest paths.",
+      "definitions": "The root is the integer triple (0,0,0). The set comprehension tests equality of the simple graph distance with the radius.",
+      "dependencies": "The count uses SimpleGraph.dist and Set.ncard. Upstream geodesic supplies reachability and layer_sum provides a finite representation.",
+      "hypotheses": "The sphere uses the previously fixed graph. Axis moves and zero horizontal shifts across layers give an origin-to-vertex path for each triple.",
+      "nonvacuity": "At every natural radius n, the vertex (n,0,0) can be reached in n steps and each edge can change its first coordinate by at most one.",
+      "quantifiers": "The definition assigns a natural count to each natural radius. It ranges over all vertices of the graph at the required distance.",
+      "scope_and_credit": "The designated origin and its sphere counts come from the fixed model. Transferring the counts to the source net requires a correspondence preserving the root.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radii 1, 2, 3 and 4 realize remainders 1, 2, 3 and 0. Radius zero is outside the closed form, consistent with the source offset and first entry.",
+      "clause": "positive-radius-formula",
+      "conclusion": "The four remainder implications assert the equality with coefficients 8 and 63 and exponent two for every positive radius of the specified graph.",
+      "definitions": "The index of the correction is n modulo four, with c₀=16, c₁=17, c₂=12 and c₃=17. The variable a(n) is the fixed shell count.",
+      "dependencies": "Spezia’s conditional expression uses A056594 values 1,0,−1,0. Multiplying by eight gives the four corrections after evaluating parity and residue.",
+      "hypotheses": "Positivity precedes the conjunction and applies to all four implications. Each branch has exactly its displayed remainder hypothesis.",
+      "nonvacuity": "The domain contains 1 and all higher natural numbers. Natural remainder modulo four always selects exactly one consequent.",
+      "quantifiers": "The target universally binds n as a natural number and conditions the conjunction on 0 < n. This is every positive integer radius.",
+      "scope_and_credit": "Barker proposed the generating function and recurrence. Spezia supplied the conditional closed form for n > 0 and TrureTuring proved the fixed-model proposition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The geometric identification and counts at arbitrary roots fall outside this scope. Radius one already gives a sphere at the specified root.",
+      "clause": "scope-of-model",
+      "conclusion": "The conclusion is the exact shell equality for the frozen graph. Applying it to the geometric tea net would require a root-preserving correspondence.",
+      "definitions": "The Lean graph is assembled from the explicit symmetric loopless relation on integer triples. The shell count uses that graph at the origin.",
+      "dependencies": "The fixed theorem result has the same adjacency, graph, exact-distance count and four remainder branches. Its use relies on the pinned TrureTuring revision.",
+      "hypotheses": "The graph and root are definitions. A geometric representation or a rooted graph equivalence is outside the hypotheses of the target.",
+      "nonvacuity": "The graph has the stated vertices and edges, and every positive natural radius occurs on the first-coordinate axis.",
+      "quantifiers": "The proposition fixes a single graph and a single origin. The universal quantifier ranges over positive radii for that choice.",
+      "scope_and_credit": "The OEIS entry credits Barker and Spezia for the source formulas. The model and its Lean proof are credited to TrureTuring at issue #26493 and the fixed declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "955a12fd1d13191b28afa4f2f4bb2f6fff7867e36acf88030446c92d01d3df6d",
+  "repository": "lean4human/L4H-20261210-095953-2E56-barker-a299285-tea-slab-coordination-sequence",
+  "reviewer_operation": "site-review-EYeKIkZe7KQrlvo9JKxcUyzVb7BNR8aut7DBIuy3dhA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact README excerpts cover the vertex domain, all horizontal and interlayer edges, the designated root and exact-distance count, the positive-radius quantifier, all four correction constants and the model scope. The frozen Lean fragments instantiate those obligations. OEIS A299285 FORMULA lines 247–255 and the archive for issue #26493 distinguish Barker’s proposals, Sloane’s status note, Spezia’s conditional expression and the fixed model. A rooted translation to the geometric tea tiling is a separate obligation.",
+  "source_digest": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7",
+  "target_id": "proposition"
+}

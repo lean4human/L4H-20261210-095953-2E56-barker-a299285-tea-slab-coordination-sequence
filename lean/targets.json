@@ -24,6 +24,30 @@
           "value": "这个公式给出层状图中每个正半径的距离球面大小，并明确了四个模 4 剩余类各自的二次增长修正项。"
         }
       },
+      "review": {
+        "boundary_cases": "Odd and negative layers have the stated Euclidean remainders. The origin is the only distance-zero vertex and the closed form begins at radius one.",
+        "correspondence": {
+          "conclusion": "The proposition gives eight times the shell cardinality as 63 times the radius squared plus 16, 17, 12 or 17 for remainders 0, 1, 2 or 3.",
+          "correspondence": "With A056594 equal to 1,0,−1,0 periodically, eight times Spezia’s expression yields exactly the quadratic term and the four constants in the frozen proposition.",
+          "definitions": "The TrureTuring archive and frozen manuscript specify integer triples, six in-layer moves and adjacent-layer shifts by lower residue. The origin and exact-distance sphere specify the counted set.",
+          "hypotheses": "The radius is positive. The explicit graph and designated origin are fixed throughout, and the modulus-four branches use the remainder of that radius.",
+          "reviewer": "site-review-EYeKIkZe7KQrlvo9JKxcUyzVb7BNR8aut7DBIuy3dhA",
+          "scope": "The target concerns the fixed rooted slab graph. OEIS names a geometric tiling, and transfer to its rooted edge graph requires a separate identification.",
+          "source_statement": "OEIS A299285 FORMULA lines 247–255 record Barker’s proposed generating function and recurrence, Sloane’s conjecture note, and Spezia’s conditional positive-radius closed form."
+        },
+        "dependencies": "The numerical conversion uses the four-periodic sequence A056594 in the source. The frozen target uses Mathlib’s SimpleGraph.dist and Set.ncard. The candidate proof cites the separately pinned TrureTuring theorem.",
+        "domains": "Vertices are integer triples with all integer layer indices. Distances and cardinalities are natural numbers, and the formula quantifies over every positive radius.",
+        "evidence": {
+          "audit_sha256": "eac63aeb262b8b717f5413e394d51b5b5a0755e5bad81257eadf1e2952fd6f47",
+          "owner_pull_request": 1,
+          "proposal_sha256": "955a12fd1d13191b28afa4f2f4bb2f6fff7867e36acf88030446c92d01d3df6d"
+        },
+        "nonvacuity": "Every vertex is reachable by axis and vertical moves. In particular (n,0,0) has graph distance n from the origin, so the sphere exists for every radius.",
+        "preparer": "site-publication-0cd55401b68a908bb7880ac955551624a5324caf",
+        "reviewer": "site-review-EYeKIkZe7KQrlvo9JKxcUyzVb7BNR8aut7DBIuy3dhA",
+        "source_sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7",
+        "target_digest": "e82ba6a7d568935b37fa19a6fa85ac9c93df31f9b8aa18a3365eff19a3f0f1b7"
+      },
       "source": {
         "authors": [
           "Colin Barker",
@@ -35,7 +59,7 @@
         "revision": "0cd55401b68a908bb7880ac955551624a5324caf",
         "sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e82ba6a7d568935b37fa19a6fa85ac9c93df31f9b8aa18a3365eff19a3f0f1b7"
     }
   }
