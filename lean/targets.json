@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-095953-2E56-barker-a299285-tea-slab-coordination-sequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be the undirected graph on $\\mathbb{Z}^3$ defined as follows. Vertices in the same layer $k$ are joined when the difference of their first two coordinates is one of $\\pm(1,0)$, $\\pm(0,1)$ or $\\pm(1,-1)$. From layer $k$ to layer $k+1$, the allowed shifts in the first two coordinates are $\\{(0,0),(1,0),(0,1)\\}$ if $k\\equiv 0\\pmod 4$, $\\{(0,0),(-1,0),(0,-1)\\}$ if $k\\equiv 2\\pmod 4$, and $\\{(0,0)\\}$ if $k$ is odd. These rules specify all edges.\n\nLet $a(n)$ count the vertices at graph distance exactly $n$ from $(0,0,0)$. Prove that for every positive integer $n$, $$8a(n)=63n^2+c_{n\\bmod 4},\\qquad (c_0,c_1,c_2,c_3)=(16,17,12,17).$$",
+          "title": "Barker’s OEIS A299285 conjecture in the tea slab model",
+          "value": "The formula gives every positive-radius sphere size in the slab graph and specifies the correction to quadratic growth for each residue class modulo four."
+        },
+        "zh": {
+          "statement": "设 $G$ 是顶点集为 $\\mathbb{Z}^3$ 的无向图。在同一层 $k$，若两个顶点的前两坐标之差是 $\\pm(1,0)$、$\\pm(0,1)$ 或 $\\pm(1,-1)$，则两点相邻。从第 $k$ 层到第 $k+1$ 层，若 $k\\equiv 0\\pmod 4$，前两坐标的允许位移为 $\\{(0,0),(1,0),(0,1)\\}$。若 $k\\equiv 2\\pmod 4$，则为 $\\{(0,0),(-1,0),(0,-1)\\}$。若 $k$ 为奇数，则为 $\\{(0,0)\\}$。以上规则给出全部边。\n\n令 $a(n)$ 表示到 $(0,0,0)$ 的图距离恰为 $n$ 的顶点数。证明对每个正整数 $n$，$$8a(n)=63n^2+c_{n\\bmod 4},\\qquad (c_0,c_1,c_2,c_3)=(16,17,12,17).$$",
+          "title": "Barker 的 OEIS A299285 猜想（tea 层状图模型）",
+          "value": "这个公式给出层状图中每个正半径的距离球面大小，并明确了四个模 4 剩余类各自的二次增长修正项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Colin Barker",
+          "Stefano Spezia"
+        ],
+        "locator": "OEIS A299285, FORMULA, Barker’s generating function and recurrence, followed by Sloane’s conjecture note and Spezia’s conditional positive-radius formula. In the archived HTML, lines 244–255.",
+        "path": "README.md",
+        "prior_credit": "Colin Barker proposed the generating function and recurrence. Stefano Spezia recorded the conditional closed form for positive indices. N. J. A. Sloane recorded the conjectural status of Barker’s formulas. The TrureTuring team formalized the full positive-radius formula for the stated slab model in TeaCoordinationSequence.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "0cd55401b68a908bb7880ac955551624a5324caf",
+        "sha256": "c31e971fa261443323d4e07270e1d0e1418327769c491e87d2c8975b4ad2fee7"
+      },
+      "state": "preparing",
+      "target_digest": "e82ba6a7d568935b37fa19a6fa85ac9c93df31f9b8aa18a3365eff19a3f0f1b7"
+    }
+  }
 }
